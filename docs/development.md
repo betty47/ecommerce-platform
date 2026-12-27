@@ -29,6 +29,16 @@ pytest
 python manage.py makemigrations --check --dry-run
 ```
 
+## Phase 1 setup
+
+```bash
+python manage.py migrate
+python manage.py seed_permissions
+python manage.py createsuperuser
+```
+
+Do not give every staff account a platform role. Assign platform roles only to explicitly authorized records.
+
 ## Redis workloads
 
 Redis databases are logical Phase 0 separation:

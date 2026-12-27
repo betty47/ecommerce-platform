@@ -25,6 +25,8 @@ locust -f tests/performance/locustfile.py --host=http://localhost
 
 Use the Locust web UI or headless mode for repeatable runs. Save raw output and environment metadata with benchmark reports. Do not report a result until it is measured.
 
+No Phase 1 benchmark or P50/P95/P99 result has been fabricated. Run representative auth, profile, notification, and permission scenarios after database and Redis sizing are stable.
+
 ## Optimization direction
 
 Keep endpoints small, cache only safe derived data, use connection health and pooling, batch work to Celery, avoid N+1 queries, and use database EXPLAIN ANALYZE for future query changes. Tenant scoping must remain explicit and must not trade correctness for cache performance.

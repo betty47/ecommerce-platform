@@ -4,7 +4,7 @@ Production-oriented Django foundation for a modular, multi-business e-commerce p
 
 ## Phase
 
-This repository implements **Phase 0 only**. Authentication, users, RBAC, businesses, tenant isolation, products, orders, payments, and promotions are intentionally not implemented.
+Phase 1 adds custom users, authentication, platform authorization, business lifecycle, memberships, tenant-aware RBAC, invitations, audit logs, notifications, and secure WebSockets. Product catalog and commerce functionality remain out of scope.
 
 ## Technology stack
 
@@ -107,6 +107,14 @@ ruff format --check .
 pre-commit run --all-files
 python manage.py check --settings=config.settings.development
 python manage.py makemigrations --check --dry-run
+```
+
+Phase 1 database setup:
+
+```bash
+docker compose exec web python manage.py migrate
+docker compose exec web python manage.py seed_permissions
+docker compose exec web python manage.py createsuperuser
 ```
 
 ## Health endpoints
