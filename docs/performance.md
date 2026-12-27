@@ -1,0 +1,30 @@
+# Performance baseline
+
+## Objectives
+
+The target P95 is under 30 ms for lightweight cached endpoints under a defined load profile. This is an objective, not a guarantee. Security and correctness take precedence over latency.
+
+## Baseline measures
+
+Measure separately:
+
+- PostgreSQL connectivity latency
+- Redis cache latency
+- End-to-end health/API latency
+- WebSocket ping/pong latency
+
+Record test environment, hardware, concurrency, request count, duration, P50, P95, P99, error rate, and application logs.
+
+## Load testing
+
+Start the local stack and run:
+
+```bash
+locust -f tests/performance/locustfile.py --host=http://localhost
+```
+
+Use the Locust web UI or headless mode for repeatable runs. Save raw output and environment metadata with benchmark reports. Do not report a result until it is measured.
+
+## Optimization direction
+
+Keep endpoints small, cache only safe derived data, use connection health and pooling, batch work to Celery, avoid N+1 queries, and use database EXPLAIN ANALYZE for future query changes. Tenant scoping must remain explicit and must not trade correctness for cache performance.
