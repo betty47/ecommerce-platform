@@ -20,6 +20,7 @@ from django.urls import include, path
 from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
 from rest_framework.permissions import AllowAny
 
+from apps.memberships.views import InvitationAcceptView, InvitationDeclineView
 from common.health.views import api_health
 
 SpectacularAPIView.permission_classes = [AllowAny]
@@ -28,6 +29,13 @@ SpectacularSwaggerView.permission_classes = [AllowAny]
 urlpatterns = [
     path("admin/", admin.site.urls),
     path("health/", include("common.health.urls")),
+    path("api/v1/auth/", include("apps.authentication.urls")),
+    path("api/v1/account/", include("apps.accounts.urls")),
+    path("api/v1/businesses/", include("apps.businesses.urls")),
+    path("api/v1/platform/", include("apps.platform_management.urls")),
+    path("api/v1/notifications/", include("apps.notifications.urls")),
+    path("api/v1/invitations/<str:token>/accept/", InvitationAcceptView.as_view()),
+    path("api/v1/invitations/<str:token>/decline/", InvitationDeclineView.as_view()),
     path("api/v1/health/", api_health),
     path("api/schema/", SpectacularAPIView.as_view(), name="schema"),
     path("api/docs/", SpectacularSwaggerView.as_view(url_name="schema"), name="swagger-ui"),
