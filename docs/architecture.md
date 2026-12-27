@@ -8,6 +8,16 @@ The platform is structured as a modular Django monolith. Shared infrastructure l
 
 Phase 0 provides configuration and infrastructure only. It does not create user, business, product, order, payment, promotion, or inventory models.
 
+## Phase 1 foundation
+
+Phase 1 adds a UUID custom user, hashed one-time verification/reset tokens, SimpleJWT authentication, platform roles and permissions, Business records and membership, business-scoped roles, invitations, audit logs, notifications, and authenticated notification WebSockets.
+
+## Phase 2 catalog
+
+Catalog tenants share the database but every product, category, attribute, variant, media record, and inventory row is business-scoped. Catalog mutations require Phase 1 membership and permission checks. Public catalog queries add an independent eligibility filter for business and product publication.
+
+User, authentication, and authorization boundaries are split across `apps/accounts`, `apps/authentication`, `apps/authorization`, `apps/businesses`, `apps/memberships`, `apps/platform_management`, `apps/audit_logs`, and `apps/notifications`.
+
 ## Request flow
 
 Nginx receives HTTP and WebSocket traffic. HTTP and WebSocket traffic reach Daphne; Django handles HTTP and Channels handles WebSocket protocol events. PostgreSQL is the authoritative relational database. Redis is partitioned logically for Django cache, Celery broker/results, and Channels. MinIO provides local S3-compatible media storage; production object storage must be managed by an external S3-compatible provider and optionally a CDN.

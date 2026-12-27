@@ -10,7 +10,17 @@ Production enables secure cookies, HTTPS redirect, HSTS, strict referrer policy,
 
 ## API defaults
 
-DRF uses JSON only and deny-by-default permissions. Health and OpenAPI documentation are explicitly public. Authentication and authorization are intentionally deferred to Phase 1.
+DRF uses JSON only and deny-by-default permissions. Health and OpenAPI documentation are explicitly public. Phase 1 authentication and authorization are explicit, deny-by-default boundaries.
+
+SimpleJWT access tokens expire after 15 minutes and refresh tokens after seven days. Refresh rotation and blacklist-after-rotation are enabled. Password and verification/reset tokens are never stored in plaintext. Authentication endpoints use scoped throttles.
+
+Business API routes resolve and authorize the business from the URL. Roles cannot contain platform permissions, and permission delegation requires the delegator to hold the permission. Audit logs are append-only through application behavior.
+
+## Phase 2 catalog security
+
+Product, category, attribute, variant, media, and inventory operations require authenticated active users and current business membership permissions. Public catalog querysets require approved/published business, published product, and PUBLIC visibility.
+
+Idempotency keys are tenant-, actor-, method-, endpoint-, and payload-bound. Upload MIME types and sizes are server-validated, object names are server-generated, and media binaries remain outside PostgreSQL.
 
 ## Containers and infrastructure
 

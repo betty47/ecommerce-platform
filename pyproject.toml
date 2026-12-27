@@ -20,6 +20,9 @@ dependencies = [
   "boto3==1.42.21",
   "whitenoise==6.11.0",
   "python-json-logger==4.0.0",
+  "djangorestframework-simplejwt==5.5.1",
+  "prometheus-client==0.22.1",
+  "djangorestframework-simplejwt==5.5.1",
 ]
 
 [project.optional-dependencies]
@@ -54,13 +57,15 @@ quote-style = "double"
 
 [tool.ruff.lint.per-file-ignores]
 "tests/**/*.py" = ["S101"]
+"apps/**/tests/**/*.py" = ["S101", "S106"]
 "config/settings/development.py" = ["S104"]
 "config/settings/testing.py" = ["S105"]
+"**/migrations/*.py" = ["E501"]
 
 [tool.pytest.ini_options]
 DJANGO_SETTINGS_MODULE = "config.settings.testing"
 python_files = ["test_*.py"]
-testpaths = ["tests"]
+testpaths = ["tests", "apps"]
 addopts = "-ra --strict-markers"
 asyncio_mode = "strict"
 markers = ["integration: requires running infrastructure"]
