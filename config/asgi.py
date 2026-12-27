@@ -19,6 +19,7 @@ os.environ.setdefault("DJANGO_SETTINGS_MODULE", "config.settings.development")
 django_asgi_app = get_asgi_application()
 
 import config.routing  # noqa: E402
+from apps.realtime.middleware import JWTWebSocketMiddleware  # noqa: E402
 
 
 class NotificationOriginMiddleware:
@@ -44,7 +45,9 @@ application = ProtocolTypeRouter(
     {
         "http": django_asgi_app,
         "websocket": NotificationOriginMiddleware(
-            AuthMiddlewareStack(URLRouter(config.routing.websocket_urlpatterns))
+            JWTWebSocketMiddleware(
+                AuthMiddlewareStack(URLRouter(config.routing.websocket_urlpatterns))
+            )
         ),
     }
 )

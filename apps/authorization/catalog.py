@@ -50,6 +50,19 @@ BUSINESS_PERMISSIONS = [
     "promotion.update",
     "promotion.activate",
     "promotion.deactivate",
+    "category.view",
+    "attribute.create",
+    "attribute.view",
+    "attribute.update",
+    "attribute.delete",
+    "variant.create",
+    "variant.view",
+    "variant.update",
+    "variant.delete",
+    "media.upload",
+    "media.view",
+    "media.delete",
+    "inventory.adjust",
 ]
 
 PERMISSION_CATALOG = {

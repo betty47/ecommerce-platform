@@ -36,6 +36,16 @@ INSTALLED_APPS = [
     "apps.platform_management",
     "apps.audit_logs",
     "apps.notifications",
+    "apps.categories",
+    "apps.products",
+    "apps.attributes",
+    "apps.variants",
+    "apps.product_media",
+    "apps.inventory",
+    "apps.catalog",
+    "apps.realtime",
+    "apps.idempotency",
+    "apps.observability",
 ]
 
 MIDDLEWARE = [
@@ -49,6 +59,7 @@ MIDDLEWARE = [
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
     "common.middleware.request_timing.RequestTimingMiddleware",
+    "apps.observability.middleware.CatalogMetricsMiddleware",
 ]
 
 ROOT_URLCONF = "config.urls"
