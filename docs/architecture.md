@@ -12,6 +12,10 @@ Phase 0 provides configuration and infrastructure only. It does not create user,
 
 Phase 1 adds a UUID custom user, hashed one-time verification/reset tokens, SimpleJWT authentication, platform roles and permissions, Business records and membership, business-scoped roles, invitations, audit logs, notifications, and authenticated notification WebSockets.
 
+## Phase 2 catalog
+
+Catalog tenants share the database but every product, category, attribute, variant, media record, and inventory row is business-scoped. Catalog mutations require Phase 1 membership and permission checks. Public catalog queries add an independent eligibility filter for business and product publication.
+
 User, authentication, and authorization boundaries are split across `apps/accounts`, `apps/authentication`, `apps/authorization`, `apps/businesses`, `apps/memberships`, `apps/platform_management`, `apps/audit_logs`, and `apps/notifications`.
 
 ## Request flow

@@ -16,6 +16,12 @@ SimpleJWT access tokens expire after 15 minutes and refresh tokens after seven d
 
 Business API routes resolve and authorize the business from the URL. Roles cannot contain platform permissions, and permission delegation requires the delegator to hold the permission. Audit logs are append-only through application behavior.
 
+## Phase 2 catalog security
+
+Product, category, attribute, variant, media, and inventory operations require authenticated active users and current business membership permissions. Public catalog querysets require approved/published business, published product, and PUBLIC visibility.
+
+Idempotency keys are tenant-, actor-, method-, endpoint-, and payload-bound. Upload MIME types and sizes are server-validated, object names are server-generated, and media binaries remain outside PostgreSQL.
+
 ## Containers and infrastructure
 
 Application containers run as a non-root user. Development Redis and PostgreSQL ports are bound to loopback. Redis is not used as the authority for business state or permissions. S3-compatible credentials are externalized.
