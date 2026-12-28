@@ -1,6 +1,12 @@
 from django.urls import path
 
-from .views import PromotionActivateView, PromotionCancelView, PromotionDetailView, PromotionListCreateView, PromotionPauseView
+from .views import (
+    PromotionActivateView,
+    PromotionCancelView,
+    PromotionDetailView,
+    PromotionListCreateView,
+    PromotionPauseView,
+)
 
 urlpatterns = [
     path("", PromotionListCreateView.as_view()),

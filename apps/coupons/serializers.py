@@ -1,7 +1,5 @@
 from rest_framework import serializers
 
-from apps.promotions.models import Promotion
-
 from .models import Coupon
 
 

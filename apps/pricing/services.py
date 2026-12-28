@@ -1,13 +1,11 @@
 from decimal import Decimal
-from django.db import transaction
+
 from django.utils import timezone
 
 from apps.businesses.models import Business
-from apps.categories.models import Category
+from apps.coupons.models import Coupon, CouponRedemption
 from apps.products.models import Product
 from apps.promotions.models import Promotion
-from apps.coupons.models import Coupon, CouponRedemption
-from apps.variants.models import ProductVariant
 
 from .currency import round_money
 from .results import AppliedDiscount, PricingResult
@@ -47,7 +45,10 @@ class PromotionEligibilityService:
             if not category_ids.intersection(eligible_ids):
                 return {"eligible": False, "reason_code": "CATEGORY_NOT_ELIGIBLE"}
         if promotion.promotion_type == Promotion.PromotionType.CUSTOMER_SPECIFIC:
-            if customer is None or not promotion.customer_targets.filter(customer=customer).exists():
+            if (
+                customer is None
+                or not promotion.customer_targets.filter(customer=customer).exists()
+            ):
                 return {"eligible": False, "reason_code": "CUSTOMER_NOT_ELIGIBLE"}
         if promotion.promotion_type == Promotion.PromotionType.FIRST_PURCHASE:
             return {"eligible": False, "reason_code": "FIRST_PURCHASE_NOT_SUPPORTED"}
@@ -166,10 +167,14 @@ class PricingService:
         }
 
         eligible = []
-        for promotion in Promotion.objects.filter(
-            business=business,
-            status__in=[Promotion.Status.ACTIVE, Promotion.Status.SCHEDULED],
-        ).select_related("campaign").order_by("priority", "id"):
+        for promotion in (
+            Promotion.objects.filter(
+                business=business,
+                status__in=[Promotion.Status.ACTIVE, Promotion.Status.SCHEDULED],
+            )
+            .select_related("campaign")
+            .order_by("priority", "id")
+        ):
             eligibility = PromotionEligibilityService.evaluate(
                 promotion,
                 business=business,
@@ -223,9 +228,15 @@ class PricingService:
         if exclusive:
             selected = [candidates[0]]
         else:
-            best_only = [item for item in candidates if item[0].stacking_policy == Promotion.StackingPolicy.BEST_DISCOUNT]
+            best_only = [
+                item
+                for item in candidates
+                if item[0].stacking_policy == Promotion.StackingPolicy.BEST_DISCOUNT
+            ]
             if best_only:
-                selected = [max(best_only, key=lambda item: (item[1], -item[0].priority, str(item[0].id)))]
+                selected = [
+                    max(best_only, key=lambda item: (item[1], -item[0].priority, str(item[0].id)))
+                ]
             else:
                 selected = candidates
 
@@ -235,7 +246,11 @@ class PricingService:
             amount = round_money(min(amount, subtotal - total_discount), product.currency)
             if amount <= 0:
                 continue
-            code = coupon_discount.normalized_code if coupon_discount and coupon_discount.promotion_id == promotion.id else str(promotion.id)
+            code = (
+                coupon_discount.normalized_code
+                if coupon_discount and coupon_discount.promotion_id == promotion.id
+                else str(promotion.id)
+            )
             applied.append(
                 AppliedDiscount(
                     code=code,

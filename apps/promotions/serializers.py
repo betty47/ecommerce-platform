@@ -1,9 +1,4 @@
-from django.utils import timezone
 from rest_framework import serializers
-
-from apps.categories.models import Category
-from apps.products.models import Product
-from apps.variants.models import ProductVariant
 
 from .models import Promotion
 
@@ -41,8 +36,13 @@ class PromotionSerializer(serializers.ModelSerializer):
             getattr(self.instance, "ends_at", None),
         ):
             raise serializers.ValidationError({"ends_at": "ends_at must be after starts_at."})
-        if attrs.get("discount_type", getattr(self.instance, "discount_type", None)) == Promotion.DiscountType.PERCENTAGE:
+        if (
+            attrs.get("discount_type", getattr(self.instance, "discount_type", None))
+            == Promotion.DiscountType.PERCENTAGE
+        ):
             value = attrs.get("discount_value", getattr(self.instance, "discount_value", None))
             if value is None or value < 0 or value > 100:
-                raise serializers.ValidationError({"discount_value": "Percentage must be between 0 and 100."})
+                raise serializers.ValidationError(
+                    {"discount_value": "Percentage must be between 0 and 100."}
+                )
         return attrs

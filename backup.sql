@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict WqfwMSn8SeNIuOMQXLGtQNsT9SdsY6hVFjCeiipLM69PMhTh5K49apgO2P40g5a
+\restrict qE1UsdDYL8L0hFCDJ1j50bQyByUFtTfc0rCFr3iX4tLpYX7UhNShdxva6ugg3FG
 
 -- Dumped from database version 17.6
 -- Dumped by pg_dump version 17.6
@@ -849,6 +849,8 @@ COPY public.accounts_onetimetoken (id, purpose, token_hash, expires_at, used_at,
 --
 
 COPY public.accounts_user (password, last_login, is_superuser, first_name, last_name, is_staff, is_active, date_joined, id, username, email, phone_number, email_verified, phone_verified, created_at, updated_at) FROM stdin;
+pbkdf2_sha256$1000000$qFYX60LWYlRaN7sqyh6CEm$snIfzDwMmNcBm87k0SO9cHGem4ii6edoeg0S3j8g+YA=	2026-12-27 22:56:42.945075+00	t			t	t	2026-12-27 22:45:27.638484+00	f4bcd392-b8e0-436c-b94c-2a191bd89b86		pnteziryayo422@gmail.com		t	f	2026-12-27 22:45:28.254131+00	2026-12-27 22:45:28.25414+00
+pbkdf2_sha256$1000000$QKcOOXUf7JoRqeJWW3DKEB$a737BO6XVFywT1iV/mBm4xg/bSgswtqIKGI08IZiY5Y=	\N	f	Nteziryayo	Placide	t	t	2026-12-27 22:57:22+00	ea193611-3d46-488d-b502-4221f5c7f42f		ntezeplacide2@gmail.com	0788952464	t	t	2026-12-27 22:57:22.937437+00	2026-12-27 22:58:23.122731+00
 \.
 
 
@@ -865,6 +867,26 @@ COPY public.accounts_user_groups (id, user_id, group_id) FROM stdin;
 --
 
 COPY public.accounts_user_user_permissions (id, user_id, permission_id) FROM stdin;
+1	ea193611-3d46-488d-b502-4221f5c7f42f	5
+2	ea193611-3d46-488d-b502-4221f5c7f42f	6
+3	ea193611-3d46-488d-b502-4221f5c7f42f	7
+4	ea193611-3d46-488d-b502-4221f5c7f42f	8
+5	ea193611-3d46-488d-b502-4221f5c7f42f	9
+6	ea193611-3d46-488d-b502-4221f5c7f42f	10
+7	ea193611-3d46-488d-b502-4221f5c7f42f	11
+8	ea193611-3d46-488d-b502-4221f5c7f42f	12
+9	ea193611-3d46-488d-b502-4221f5c7f42f	37
+10	ea193611-3d46-488d-b502-4221f5c7f42f	38
+11	ea193611-3d46-488d-b502-4221f5c7f42f	39
+12	ea193611-3d46-488d-b502-4221f5c7f42f	40
+13	ea193611-3d46-488d-b502-4221f5c7f42f	41
+14	ea193611-3d46-488d-b502-4221f5c7f42f	42
+15	ea193611-3d46-488d-b502-4221f5c7f42f	43
+16	ea193611-3d46-488d-b502-4221f5c7f42f	44
+17	ea193611-3d46-488d-b502-4221f5c7f42f	45
+18	ea193611-3d46-488d-b502-4221f5c7f42f	46
+19	ea193611-3d46-488d-b502-4221f5c7f42f	47
+20	ea193611-3d46-488d-b502-4221f5c7f42f	48
 \.
 
 
@@ -1033,6 +1055,68 @@ COPY public.auth_permission (id, name, content_type_id, codename) FROM stdin;
 --
 
 COPY public.authorization_permission (id, code, name, description, is_platform_permission) FROM stdin;
+27bc0964-85c5-46b7-8432-adc84b60e336	platform.business.view_pending	View pending businesses	View pending businesses	t
+269d73af-14c7-4646-a046-64ad9bec0054	platform.business.review	Review businesses	Review businesses	t
+eb83878b-9fe7-4dc2-8e34-6953a68f5220	platform.business.approve	Approve businesses	Approve businesses	t
+6582a7d1-5732-4fde-981c-b67d943bbf2b	platform.business.reject	Reject businesses	Reject businesses	t
+2c9d4348-0350-4dfa-8e00-8fb1449f39fc	platform.business.suspend	Suspend businesses	Suspend businesses	t
+9a3b5950-b85c-4159-95ff-3e68dcf792a8	platform.business.reinstate	Reinstate businesses	Reinstate businesses	t
+d0b3a034-0b27-4575-9706-05360d5cc782	platform.user.view_limited	View limited users	View limited users	t
+8e04e262-bfa0-413c-989c-11276cce5a6a	platform.user.suspend	Suspend users	Suspend users	t
+39eea4f9-dea9-4db2-9b19-90ff8d55fab1	platform.role.view	View platform roles	View platform roles	t
+ca8a4609-a612-42ce-a1a2-5806ddd2cc47	platform.role.manage	Manage platform roles	Manage platform roles	t
+2570ebc4-082d-4a30-abb6-8af916de088a	platform.audit.view	View platform audit logs	View platform audit logs	t
+0ff3495a-591c-4460-b0bc-97533a73b71c	platform.metrics.view	View platform metrics	View platform metrics	t
+c0452d76-5499-4d4a-a4cc-2518713f4bdd	business.view	Business View	Business View	f
+60c30226-73bf-47de-ab56-965c03ab0c36	business.update	Business Update	Business Update	f
+d2eb6e91-8ad2-44a7-8e17-7f740cbcedf6	business.publish	Business Publish	Business Publish	f
+bea049f1-ce16-4311-8a4a-6dd6c8caf9d5	business.unpublish	Business Unpublish	Business Unpublish	f
+f9166dbe-3401-4a1d-9fd9-99bed48a1f8d	business.manage_members	Business Manage Members	Business Manage Members	f
+af5fdc07-5fc7-48b9-b0f5-051542445520	business.manage_roles	Business Manage Roles	Business Manage Roles	f
+841349e1-e577-4f43-835f-89050bc05345	business.view_audit	Business View Audit	Business View Audit	f
+31a150e9-6679-4e38-ae56-83c70f3d4809	member.invite	Member Invite	Member Invite	f
+01120f62-a7c8-411c-ae1d-2c977c232c84	member.view	Member View	Member View	f
+72d3b533-7a5e-466e-8bbf-577b8e5178af	member.update	Member Update	Member Update	f
+1d6627f8-65ea-4696-b0bf-d3c1c8f823ba	member.remove	Member Remove	Member Remove	f
+2c5d8f3d-e62c-4ece-abde-1c7981389a24	role.create	Role Create	Role Create	f
+80377863-88b5-495f-b43b-06f59f3639f2	role.view	Role View	Role View	f
+facdcf4a-84ca-432d-a7cb-777adf6bbac1	role.update	Role Update	Role Update	f
+36f79e46-e345-4acd-8f80-63990ae6c1d7	role.delete	Role Delete	Role Delete	f
+c55c6478-1ad8-4c01-adc4-208eb6fc67ec	role.assign	Role Assign	Role Assign	f
+ebb912a1-94d2-4f6a-a380-60474e49ca56	product.create	Product Create	Product Create	f
+9d6edd95-62bf-444b-aaea-7d6aa8a30e53	product.view	Product View	Product View	f
+84400421-5dca-4aba-9cf7-eede2c15b1cd	product.update	Product Update	Product Update	f
+47f27068-57d2-4dbb-b12d-fd777c322af5	product.delete	Product Delete	Product Delete	f
+58e6f5fb-9caf-4487-909c-cdd0671e82fd	product.bulk_create	Product Bulk Create	Product Bulk Create	f
+16fd9d23-fbbd-4d35-b76e-d32365078540	product.bulk_update	Product Bulk Update	Product Bulk Update	f
+b9646ad5-0d6e-4ff9-9672-07924ec14a57	product.publish	Product Publish	Product Publish	f
+719fe847-8631-4304-a5da-9eec51b52f82	product.unpublish	Product Unpublish	Product Unpublish	f
+0d855523-853a-4799-9735-6fe073388f8d	category.create	Category Create	Category Create	f
+44b50ab7-b60a-4179-bdee-8ba21b97f2f5	category.update	Category Update	Category Update	f
+b2d3ebd2-b3a1-454d-bbe7-f779dd39be37	category.delete	Category Delete	Category Delete	f
+bc10cc5e-5354-41f7-ba7c-b41ebac73d46	inventory.view	Inventory View	Inventory View	f
+b1432aa3-3f71-4ced-9056-a5b74d2d6c16	inventory.update	Inventory Update	Inventory Update	f
+8401c1cc-e3fc-4419-8cad-46e796c051f3	order.view	Order View	Order View	f
+d2605124-6a7e-4e26-8970-fd46ba95aaa4	order.update	Order Update	Order Update	f
+eb5a8c74-e4a4-458f-9a06-5b376043674f	order.fulfill	Order Fulfill	Order Fulfill	f
+d20379d3-736d-4744-9e58-5836da30cfb7	promotion.create	Promotion Create	Promotion Create	f
+64bc5a5e-6c96-4b74-b821-af5c9a8bbc4e	promotion.update	Promotion Update	Promotion Update	f
+d0004f16-3737-4652-942c-3c437779d61d	promotion.activate	Promotion Activate	Promotion Activate	f
+359e3dc5-eabd-476b-a8fb-650839cb1e3a	promotion.deactivate	Promotion Deactivate	Promotion Deactivate	f
+2019d9be-e9ab-4e33-bedf-06a588b36228	category.view	Category View	Category View	f
+9bcae7ca-b1b0-47be-b9cf-1cb7d5a2a84f	attribute.create	Attribute Create	Attribute Create	f
+362dc5c4-d710-411b-8bf7-b12a3f645865	attribute.view	Attribute View	Attribute View	f
+c8da1367-e784-46c5-9834-bc2b8cad703d	attribute.update	Attribute Update	Attribute Update	f
+af7b4b68-f079-46c3-a4fd-b00ac9960e23	attribute.delete	Attribute Delete	Attribute Delete	f
+068490e1-dd96-4ccc-9aed-0abe20ed5436	variant.create	Variant Create	Variant Create	f
+9e80bf72-679f-44cb-b3f7-9f0a6cfc2eb0	variant.view	Variant View	Variant View	f
+522589eb-fec4-486c-a58f-47d5377445cc	variant.update	Variant Update	Variant Update	f
+98ca5beb-316c-46d7-bd75-293fe65147e4	variant.delete	Variant Delete	Variant Delete	f
+30c2aa51-0383-4e29-9cc5-97945b41b6a9	media.upload	Media Upload	Media Upload	f
+cc0944da-20ff-430b-9791-eb968adc010b	media.view	Media View	Media View	f
+4a90d50a-1ee5-4bac-8145-08026af63c30	media.delete	Media Delete	Media Delete	f
+33b9f55f-8864-411f-bf01-beed9307d631	inventory.adjust	Inventory Adjust	Inventory Adjust	f
+4c9ab6c4-50b6-49c4-8d14-d42a0ce8e849		Permission	This is Business description	t
 \.
 
 
@@ -1041,6 +1125,11 @@ COPY public.authorization_permission (id, code, name, description, is_platform_p
 --
 
 COPY public.authorization_platformrole (id, name, description, created_at, updated_at) FROM stdin;
+504168b2-4e23-4be6-9abe-52a0fb12bb76	Platform Owner		2026-12-27 22:45:08.244112+00	2026-12-27 22:45:08.244132+00
+7f426430-2d38-4158-bbaf-829dfb723060	Platform Administrator		2026-12-27 22:45:08.257027+00	2026-12-27 22:45:08.257043+00
+ee270d97-5b92-4dbd-ba7c-5b0eb8190d79	Business Verification Officer		2026-12-27 22:45:08.262444+00	2026-12-27 22:45:08.262456+00
+08eb9959-4862-4bd3-8bc2-1c0c80f96d44	Platform Support Agent		2026-12-27 22:45:08.267835+00	2026-12-27 22:45:08.26787+00
+beea531e-4995-4342-be12-9b9ac8edd45f	Registered User		2026-12-27 22:45:08.273321+00	2026-12-27 22:45:08.273332+00
 \.
 
 
@@ -1049,6 +1138,36 @@ COPY public.authorization_platformrole (id, name, description, created_at, updat
 --
 
 COPY public.authorization_platformrole_permissions (id, platformrole_id, permission_id) FROM stdin;
+1	504168b2-4e23-4be6-9abe-52a0fb12bb76	d0b3a034-0b27-4575-9706-05360d5cc782
+2	504168b2-4e23-4be6-9abe-52a0fb12bb76	0ff3495a-591c-4460-b0bc-97533a73b71c
+3	504168b2-4e23-4be6-9abe-52a0fb12bb76	ca8a4609-a612-42ce-a1a2-5806ddd2cc47
+4	504168b2-4e23-4be6-9abe-52a0fb12bb76	eb83878b-9fe7-4dc2-8e34-6953a68f5220
+5	504168b2-4e23-4be6-9abe-52a0fb12bb76	269d73af-14c7-4646-a046-64ad9bec0054
+6	504168b2-4e23-4be6-9abe-52a0fb12bb76	8e04e262-bfa0-413c-989c-11276cce5a6a
+7	504168b2-4e23-4be6-9abe-52a0fb12bb76	39eea4f9-dea9-4db2-9b19-90ff8d55fab1
+8	504168b2-4e23-4be6-9abe-52a0fb12bb76	2c9d4348-0350-4dfa-8e00-8fb1449f39fc
+9	504168b2-4e23-4be6-9abe-52a0fb12bb76	2570ebc4-082d-4a30-abb6-8af916de088a
+10	504168b2-4e23-4be6-9abe-52a0fb12bb76	6582a7d1-5732-4fde-981c-b67d943bbf2b
+11	504168b2-4e23-4be6-9abe-52a0fb12bb76	9a3b5950-b85c-4159-95ff-3e68dcf792a8
+12	504168b2-4e23-4be6-9abe-52a0fb12bb76	27bc0964-85c5-46b7-8432-adc84b60e336
+13	7f426430-2d38-4158-bbaf-829dfb723060	d0b3a034-0b27-4575-9706-05360d5cc782
+14	7f426430-2d38-4158-bbaf-829dfb723060	0ff3495a-591c-4460-b0bc-97533a73b71c
+15	7f426430-2d38-4158-bbaf-829dfb723060	eb83878b-9fe7-4dc2-8e34-6953a68f5220
+16	7f426430-2d38-4158-bbaf-829dfb723060	269d73af-14c7-4646-a046-64ad9bec0054
+17	7f426430-2d38-4158-bbaf-829dfb723060	8e04e262-bfa0-413c-989c-11276cce5a6a
+18	7f426430-2d38-4158-bbaf-829dfb723060	39eea4f9-dea9-4db2-9b19-90ff8d55fab1
+19	7f426430-2d38-4158-bbaf-829dfb723060	2c9d4348-0350-4dfa-8e00-8fb1449f39fc
+20	7f426430-2d38-4158-bbaf-829dfb723060	2570ebc4-082d-4a30-abb6-8af916de088a
+21	7f426430-2d38-4158-bbaf-829dfb723060	6582a7d1-5732-4fde-981c-b67d943bbf2b
+22	7f426430-2d38-4158-bbaf-829dfb723060	9a3b5950-b85c-4159-95ff-3e68dcf792a8
+23	7f426430-2d38-4158-bbaf-829dfb723060	27bc0964-85c5-46b7-8432-adc84b60e336
+24	ee270d97-5b92-4dbd-ba7c-5b0eb8190d79	6582a7d1-5732-4fde-981c-b67d943bbf2b
+25	ee270d97-5b92-4dbd-ba7c-5b0eb8190d79	269d73af-14c7-4646-a046-64ad9bec0054
+26	ee270d97-5b92-4dbd-ba7c-5b0eb8190d79	27bc0964-85c5-46b7-8432-adc84b60e336
+27	ee270d97-5b92-4dbd-ba7c-5b0eb8190d79	eb83878b-9fe7-4dc2-8e34-6953a68f5220
+28	08eb9959-4862-4bd3-8bc2-1c0c80f96d44	2570ebc4-082d-4a30-abb6-8af916de088a
+29	08eb9959-4862-4bd3-8bc2-1c0c80f96d44	d0b3a034-0b27-4575-9706-05360d5cc782
+30	08eb9959-4862-4bd3-8bc2-1c0c80f96d44	27bc0964-85c5-46b7-8432-adc84b60e336
 \.
 
 
@@ -1081,6 +1200,7 @@ COPY public.authorization_role_permissions (id, role_id, permission_id) FROM std
 --
 
 COPY public.businesses_business (id, name, slug, description, contact_email, contact_phone, country, city, address, approval_status, publication_status, submitted_at, reviewed_at, rejection_reason, suspended_at, suspension_reason, created_at, updated_at, owner_id, reviewed_by_id) FROM stdin;
+46d6a1f7-b93c-4082-9f2f-ea2524a0c9c5	Nteziryayo Placide	nteziryayo-placide	This is Business description	pnteziryayo422@gmail.com	0788952464	Rwanda	Kigali	At CoopGuard, we address the critical challenges faced by cooperatives in managing their financial and operational activities efficiently. Our solution is designed to address the following pain points: Lack of Financial Transparency – Many cooperatives st	APPROVED	PUBLISHED	\N	\N		\N		2026-12-27 22:59:22.72983+00	2026-12-27 22:59:22.729854+00	ea193611-3d46-488d-b502-4221f5c7f42f	\N
 \.
 
 
@@ -1097,6 +1217,10 @@ COPY public.categories_category (id, name, slug, description, publication_status
 --
 
 COPY public.django_admin_log (id, action_time, object_id, object_repr, action_flag, change_message, content_type_id, user_id) FROM stdin;
+1	2026-12-27 22:57:22.938633+00	ea193611-3d46-488d-b502-4221f5c7f42f	ntezeplacide2@gmail.com	1	[{"added": {}}]	8	f4bcd392-b8e0-436c-b94c-2a191bd89b86
+2	2026-12-27 22:58:23.13449+00	ea193611-3d46-488d-b502-4221f5c7f42f	ntezeplacide2@gmail.com	2	[{"changed": {"fields": ["First name", "Last name", "Phone number", "Email verified", "Phone verified", "Staff status", "User permissions"]}}]	8	f4bcd392-b8e0-436c-b94c-2a191bd89b86
+3	2026-12-27 22:59:22.735195+00	46d6a1f7-b93c-4082-9f2f-ea2524a0c9c5	Business object (46d6a1f7-b93c-4082-9f2f-ea2524a0c9c5)	1	[{"added": {}}]	13	f4bcd392-b8e0-436c-b94c-2a191bd89b86
+4	2026-12-27 22:59:55.70562+00	4c9ab6c4-50b6-49c4-8d14-d42a0ce8e849		1	[{"added": {}}]	10	f4bcd392-b8e0-436c-b94c-2a191bd89b86
 \.
 
 
@@ -1194,6 +1318,7 @@ COPY public.django_migrations (id, app, name, applied) FROM stdin;
 --
 
 COPY public.django_session (session_key, session_data, expire_date) FROM stdin;
+21rjj6my6xuatqet89ksjqupz5p7fyme	.eJxVjUsOwjAMBe-SNY3iJk1jluw5Q2U7Di2gVupnhbg7VOoC1m9m3st0tK19ty06d0M2Z1MCS_ZYV5zUVcFHqRiDVDUBAueEnKI5_WpM8tBxd_OdxttkZRrXeWC7I_ZYF3udsj4vB_sX6Gnpd_t7ERWdd44wUIIkISMEbJgzRueRtGUsAlIAtQUoKJhco15i9GLeHw-6QSg:1xhxAQ:62L0MtYajHSH3TYq5AaxN9mFjT8ZjbJf6ZhnG0x5CkM	2027-01-10 22:56:42.949131+00
 \.
 
 
@@ -1312,7 +1437,7 @@ SELECT pg_catalog.setval('public.accounts_user_groups_id_seq', 1, false);
 -- Name: accounts_user_user_permissions_id_seq; Type: SEQUENCE SET; Schema: public; Owner: ecommerce
 --
 
-SELECT pg_catalog.setval('public.accounts_user_user_permissions_id_seq', 1, false);
+SELECT pg_catalog.setval('public.accounts_user_user_permissions_id_seq', 20, true);
 
 
 --
@@ -1340,7 +1465,7 @@ SELECT pg_catalog.setval('public.auth_permission_id_seq', 112, true);
 -- Name: authorization_platformrole_permissions_id_seq; Type: SEQUENCE SET; Schema: public; Owner: ecommerce
 --
 
-SELECT pg_catalog.setval('public.authorization_platformrole_permissions_id_seq', 1, false);
+SELECT pg_catalog.setval('public.authorization_platformrole_permissions_id_seq', 30, true);
 
 
 --
@@ -1361,7 +1486,7 @@ SELECT pg_catalog.setval('public.authorization_role_permissions_id_seq', 1, fals
 -- Name: django_admin_log_id_seq; Type: SEQUENCE SET; Schema: public; Owner: ecommerce
 --
 
-SELECT pg_catalog.setval('public.django_admin_log_id_seq', 1, false);
+SELECT pg_catalog.setval('public.django_admin_log_id_seq', 4, true);
 
 
 --
@@ -2931,5 +3056,4 @@ ALTER TABLE ONLY public.variants_variantattributevalue
 -- PostgreSQL database dump complete
 --
 
-\unrestrict WqfwMSn8SeNIuOMQXLGtQNsT9SdsY6hVFjCeiipLM69PMhTh5K49apgO2P40g5a
-
+\unrestrict qE1UsdDYL8L0hFCDJ1j50bQyByUFtTfc0rCFr3iX4tLpYX7UhNShdxva6ugg3FG

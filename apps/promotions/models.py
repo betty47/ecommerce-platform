@@ -1,7 +1,7 @@
 import uuid
 
 from django.conf import settings
-from django.core.validators import MaxValueValidator, MinValueValidator
+from django.core.validators import MinValueValidator
 from django.db import models
 
 
@@ -120,7 +120,9 @@ class Promotion(models.Model):
 
 class PromotionProduct(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
-    promotion = models.ForeignKey(Promotion, on_delete=models.CASCADE, related_name="product_targets")
+    promotion = models.ForeignKey(
+        Promotion, on_delete=models.CASCADE, related_name="product_targets"
+    )
     product = models.ForeignKey("products.Product", on_delete=models.CASCADE)
 
     class Meta:
@@ -134,7 +136,9 @@ class PromotionProduct(models.Model):
 
 class PromotionVariant(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
-    promotion = models.ForeignKey(Promotion, on_delete=models.CASCADE, related_name="variant_targets")
+    promotion = models.ForeignKey(
+        Promotion, on_delete=models.CASCADE, related_name="variant_targets"
+    )
     variant = models.ForeignKey("variants.ProductVariant", on_delete=models.CASCADE)
 
     class Meta:
@@ -148,7 +152,9 @@ class PromotionVariant(models.Model):
 
 class PromotionCategory(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
-    promotion = models.ForeignKey(Promotion, on_delete=models.CASCADE, related_name="category_targets")
+    promotion = models.ForeignKey(
+        Promotion, on_delete=models.CASCADE, related_name="category_targets"
+    )
     category = models.ForeignKey("categories.Category", on_delete=models.CASCADE)
 
     class Meta:
@@ -162,7 +168,9 @@ class PromotionCategory(models.Model):
 
 class PromotionCustomer(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
-    promotion = models.ForeignKey(Promotion, on_delete=models.CASCADE, related_name="customer_targets")
+    promotion = models.ForeignKey(
+        Promotion, on_delete=models.CASCADE, related_name="customer_targets"
+    )
     customer = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         on_delete=models.CASCADE,

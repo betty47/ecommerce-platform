@@ -4,7 +4,6 @@ from rest_framework.test import APIClient
 
 from apps.accounts.models import User
 from apps.businesses.services import register_business
-from apps.promotions.models import Promotion
 
 
 @pytest.mark.django_db

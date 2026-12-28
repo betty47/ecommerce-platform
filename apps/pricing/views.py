@@ -1,11 +1,10 @@
 from django.shortcuts import get_object_or_404
+from rest_framework.exceptions import ValidationError
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.views import APIView
-from rest_framework.exceptions import ValidationError
 
 from apps.businesses.models import Business
-from apps.coupons.models import Coupon
 from apps.pricing.services import CouponService, PricingService
 from apps.products.models import Product
 from apps.variants.models import ProductVariant
@@ -75,7 +74,11 @@ class CouponValidateView(APIView):
             publication_status=Product.PublicationStatus.PUBLISHED,
             visibility=Product.Visibility.PUBLIC,
         )
-        variant = get_object_or_404(ProductVariant, pk=variant_id, product=product) if variant_id else None
+        variant = (
+            get_object_or_404(ProductVariant, pk=variant_id, product=product)
+            if variant_id
+            else None
+        )
         customer = request.user if request.user.is_authenticated else None
         result = PricingService.calculate_price(
             business=business,

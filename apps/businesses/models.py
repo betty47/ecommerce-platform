@@ -1,7 +1,8 @@
+
 import uuid
 
 from django.conf import settings
-from django.db import models
+from django.db import IntegrityError, models, transaction
 from django.utils.text import slugify
 
 
@@ -17,6 +18,8 @@ class Business(models.Model):
         UNPUBLISHED = "UNPUBLISHED", "Unpublished"
         PUBLISHED = "PUBLISHED", "Published"
 
+    SLUG_MAX_LENGTH = 220
+
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     owner = models.ForeignKey(
         settings.AUTH_USER_MODEL,
@@ -24,7 +27,7 @@ class Business(models.Model):
         related_name="owned_businesses",
     )
     name = models.CharField(max_length=200)
-    slug = models.SlugField(max_length=220, unique=True)
+    slug = models.SlugField(max_length=SLUG_MAX_LENGTH, unique=True)
     description = models.CharField(max_length=2000, blank=True)
     contact_email = models.EmailField()
     contact_phone = models.CharField(max_length=32, blank=True)
@@ -72,10 +75,46 @@ class Business(models.Model):
             ),
         ]
 
+    @classmethod
+    def _candidate_slug(cls, base: str, suffix: str = "") -> str:
+        if not suffix:
+            return base[: cls.SLUG_MAX_LENGTH]
+        return f"{base[: cls.SLUG_MAX_LENGTH - len(suffix)]}{suffix}"
+
+    def _generate_unique_slug(self) -> str:
+        base = slugify(self.name) or uuid.uuid4().hex[:8]
+        qs = Business.objects.all()
+        if self.pk:
+            qs = qs.exclude(pk=self.pk)
+
+        candidate = self._candidate_slug(base)
+        if not qs.filter(slug=candidate).exists():
+            return candidate
+
+        for counter in range(2, 50):
+            candidate = self._candidate_slug(base, f"-{counter}")
+            if not qs.filter(slug=candidate).exists():
+                return candidate
+
+        return self._candidate_slug(base, f"-{uuid.uuid4().hex[:8]}")
+
     def save(self, *args, **kwargs):
-        if not self.slug:
-            self.slug = slugify(self.name)
-        super().save(*args, **kwargs)
+        if self.slug:
+            return super().save(*args, **kwargs)
+
+        max_retries = 8
+        for attempt in range(max_retries):
+            self.slug = self._generate_unique_slug()
+            try:
+                with transaction.atomic():
+                    return super().save(*args, **kwargs)
+            except IntegrityError as exc:
+                if "businesses_business_slug_key" not in str(exc) and attempt == max_retries - 1:
+                    raise
+                if attempt == max_retries - 1:
+                    raise
+                # Reset so the next attempt picks a fresh suffix instead of reusing the collided slug.
+                self.slug = ""
 
     @classmethod
     def public_queryset(cls):

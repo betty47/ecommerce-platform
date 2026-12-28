@@ -8,8 +8,7 @@ from apps.accounts.models import User
 from apps.businesses.models import Business
 from apps.businesses.services import register_business
 from apps.coupons.models import Coupon
-from apps.coupons.services import reserve_coupon
-from apps.pricing.services import CouponService, PricingService
+from apps.pricing.services import PricingService
 from apps.products.models import Product
 from apps.promotions.models import Promotion
 from apps.variants.models import ProductVariant

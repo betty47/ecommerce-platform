@@ -1,5 +1,4 @@
-from decimal import Decimal, ROUND_HALF_UP
-
+from decimal import ROUND_HALF_UP, Decimal
 
 CURRENCY_POLICIES = {
     "RWF": (Decimal("1"), ROUND_HALF_UP),

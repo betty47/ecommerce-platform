@@ -1,3 +1,4 @@
+
 """
 URL configuration for config project.
 
@@ -48,6 +49,10 @@ urlpatterns = [
         "api/v1/businesses/<uuid:business_id>/products/<uuid:product_id>/media/",
         include("apps.product_media.urls"),
     ),
+    path("api/v1/businesses/<uuid:business_id>/promotions/", include("apps.promotions.urls")),
+    path("api/v1/businesses/<uuid:business_id>/campaigns/", include("apps.campaigns.urls")),
+    path("api/v1/businesses/<uuid:business_id>/coupons/", include("apps.coupons.urls")),
+    path("api/v1/businesses/<uuid:business_id>/pricing/", include("apps.pricing.urls")),
     path("api/v1/invitations/<str:token>/accept/", InvitationAcceptView.as_view()),
     path("api/v1/invitations/<str:token>/decline/", InvitationDeclineView.as_view()),
     path("api/v1/health/", api_health),
