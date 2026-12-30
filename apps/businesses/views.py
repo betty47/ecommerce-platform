@@ -256,6 +256,7 @@ from drf_spectacular.utils import OpenApiExample, extend_schema
 from rest_framework import status
 from rest_framework.exceptions import PermissionDenied, ValidationError
 from rest_framework.generics import CreateAPIView
+from rest_framework.parsers import JSONParser
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
@@ -269,6 +270,7 @@ from .models import Business
 from .serializers import (
     BusinessCreateSerializer,
     BusinessSerializer,
+    BusinessTransitionSerializer,
     RoleSerializer,
 )
 from .services import register_business, set_publication, submit_business
@@ -302,6 +304,17 @@ BUSINESS_CREATE_EXAMPLES = [
     ),
 ]
 
+ROLE_CREATE_EXAMPLES = [
+    OpenApiExample(
+        "Catalog Manager Role",
+        value={
+            "name": "Catalog Manager",
+            "description": "Can manage categories and products",
+        },
+        request_only=True,
+    ),
+]
+
 PERMISSION_CODES_REQUEST = {
     "application/json": {
         "type": "object",
@@ -317,11 +330,27 @@ PERMISSION_CODES_REQUEST = {
 }
 
 
+def _invalidate_role_members_permissions(business: Business, role: Role, actor_id=None) -> None:
+    user_ids = set(
+        BusinessMembership.objects.filter(
+            business=business,
+            role=role,
+            status=BusinessMembership.Status.ACTIVE,
+        ).values_list("user_id", flat=True)
+    )
+    if actor_id is not None:
+        user_ids.add(actor_id)
+    for user_id in user_ids:
+        invalidate_business_permissions(user_id, business.id)
+
+
 class BusinessListCreateView(CreateAPIView):
     permission_classes = [IsAuthenticated]
+    parser_classes = [JSONParser]
     serializer_class = BusinessCreateSerializer
 
     @extend_schema(
+        operation_id="v1_businesses_list",
         summary="List active businesses for current user",
         responses={200: BusinessSerializer(many=True)},
     )
@@ -337,8 +366,9 @@ class BusinessListCreateView(CreateAPIView):
         return Response(BusinessSerializer(businesses, many=True).data)
 
     @extend_schema(
+        operation_id="v1_businesses_create",
         summary="Create a new business (any authenticated verified user)",
-        request=BusinessCreateSerializer,
+        request={"application/json": BusinessCreateSerializer},
         responses={201: BusinessSerializer},
         examples=BUSINESS_CREATE_EXAMPLES,
     )
@@ -353,8 +383,15 @@ class BusinessListCreateView(CreateAPIView):
 
 class BusinessSubmitView(APIView):
     permission_classes = [IsAuthenticated]
+    parser_classes = [JSONParser]
+    serializer_class = BusinessTransitionSerializer
 
-    @extend_schema(summary="Submit business for platform review", request=None, responses={200: BusinessSerializer})
+    @extend_schema(
+        operation_id="v1_businesses_submit",
+        summary="Submit business for platform review",
+        request={"application/json": BusinessTransitionSerializer},
+        responses={200: BusinessSerializer},
+    )
     def post(self, request, business_id):
         business = get_object_or_404(Business, pk=business_id)
         if not has_business_permission(request.user, business, "business.update"):
@@ -365,8 +402,15 @@ class BusinessSubmitView(APIView):
 
 class BusinessPublishView(APIView):
     permission_classes = [IsAuthenticated]
+    parser_classes = [JSONParser]
+    serializer_class = BusinessTransitionSerializer
 
-    @extend_schema(summary="Publish an approved business", request=None, responses={200: BusinessSerializer})
+    @extend_schema(
+        operation_id="v1_businesses_publish",
+        summary="Publish an approved business",
+        request={"application/json": BusinessTransitionSerializer},
+        responses={200: BusinessSerializer},
+    )
     def post(self, request, business_id):
         business = get_object_or_404(Business, pk=business_id)
         set_publication(user=request.user, business=business, publish=True, request=request)
@@ -375,8 +419,15 @@ class BusinessPublishView(APIView):
 
 class BusinessUnpublishView(APIView):
     permission_classes = [IsAuthenticated]
+    parser_classes = [JSONParser]
+    serializer_class = BusinessTransitionSerializer
 
-    @extend_schema(summary="Unpublish a business", request=None, responses={200: BusinessSerializer})
+    @extend_schema(
+        operation_id="v1_businesses_unpublish",
+        summary="Unpublish a business",
+        request={"application/json": BusinessTransitionSerializer},
+        responses={200: BusinessSerializer},
+    )
     def post(self, request, business_id):
         business = get_object_or_404(Business, pk=business_id)
         set_publication(user=request.user, business=business, publish=False, request=request)
@@ -385,8 +436,14 @@ class BusinessUnpublishView(APIView):
 
 class BusinessRoleListCreateView(APIView):
     permission_classes = [IsAuthenticated]
+    parser_classes = [JSONParser]
+    serializer_class = RoleSerializer
 
-    @extend_schema(summary="List roles for a business", responses={200: RoleSerializer(many=True)})
+    @extend_schema(
+        operation_id="v1_businesses_roles_list",
+        summary="List roles for a business",
+        responses={200: RoleSerializer(many=True)},
+    )
     def get(self, request, business_id):
         business = get_object_or_404(Business, pk=business_id)
         if not has_business_permission(request.user, business, "role.view"):
@@ -394,7 +451,12 @@ class BusinessRoleListCreateView(APIView):
         roles = Role.objects.filter(business=business).prefetch_related("permissions")
         return Response(RoleSerializer(roles, many=True).data)
 
-    @extend_schema(request=RoleSerializer, responses={201: RoleSerializer})
+    @extend_schema(
+        operation_id="v1_businesses_roles_create",
+        request={"application/json": RoleSerializer},
+        responses={201: RoleSerializer},
+        examples=ROLE_CREATE_EXAMPLES,
+    )
     @transaction.atomic
     def post(self, request, business_id):
         business = get_object_or_404(Business, pk=business_id)
@@ -424,8 +486,15 @@ class BusinessRoleListCreateView(APIView):
 
 class BusinessRoleDetailView(APIView):
     permission_classes = [IsAuthenticated]
+    parser_classes = [JSONParser]
+    serializer_class = RoleSerializer
 
-    @extend_schema(summary="Update a role", request=RoleSerializer, responses={200: RoleSerializer})
+    @extend_schema(
+        operation_id="v1_businesses_roles_partial_update",
+        summary="Update a role",
+        request={"application/json": RoleSerializer},
+        responses={200: RoleSerializer},
+    )
     @transaction.atomic
     def patch(self, request, business_id, role_id):
         business = get_object_or_404(Business, pk=business_id)
@@ -438,7 +507,7 @@ class BusinessRoleDetailView(APIView):
         serializer.is_valid(raise_exception=True)
         previous = {"name": role.name, "description": role.description}
         serializer.save()
-        invalidate_business_permissions(request.user.id, business.id)
+        _invalidate_role_members_permissions(business, role, actor_id=request.user.id)
         create_audit_log(
             actor=request.user,
             business=business,
@@ -450,7 +519,12 @@ class BusinessRoleDetailView(APIView):
         )
         return Response(RoleSerializer(role).data)
 
-    @extend_schema(summary="Delete a role", request=None, responses={204: None})
+    @extend_schema(
+        operation_id="v1_businesses_roles_destroy",
+        summary="Delete a role",
+        request=None,
+        responses={204: None},
+    )
     @transaction.atomic
     def delete(self, request, business_id, role_id):
         business = get_object_or_404(Business, pk=business_id)
@@ -475,8 +549,11 @@ class BusinessRoleDetailView(APIView):
 
 class BusinessRolePermissionView(APIView):
     permission_classes = [IsAuthenticated]
+    parser_classes = [JSONParser]
+    serializer_class = RoleSerializer
 
     @extend_schema(
+        operation_id="v1_businesses_roles_permissions_assign",
         summary="Assign permissions to a role",
         request=PERMISSION_CODES_REQUEST,
         responses={200: RoleSerializer},
@@ -505,7 +582,7 @@ class BusinessRolePermissionView(APIView):
         if unauthorized:
             raise PermissionDenied("Cannot delegate permissions you do not hold.")
         role.permissions.add(*permissions)
-        invalidate_business_permissions(request.user.id, business.id)
+        _invalidate_role_members_permissions(business, role, actor_id=request.user.id)
         create_audit_log(
             actor=request.user,
             business=business,
@@ -517,6 +594,7 @@ class BusinessRolePermissionView(APIView):
         return Response(RoleSerializer(role).data)
 
     @extend_schema(
+        operation_id="v1_businesses_roles_permissions_remove",
         summary="Remove permissions from a role",
         request=PERMISSION_CODES_REQUEST,
         responses={200: RoleSerializer},
@@ -534,7 +612,7 @@ class BusinessRolePermissionView(APIView):
             raise PermissionDenied("permission_codes must be a list.")
         permissions = Permission.objects.filter(code__in=codes, is_platform_permission=False)
         role.permissions.remove(*permissions)
-        invalidate_business_permissions(request.user.id, business.id)
+        _invalidate_role_members_permissions(business, role, actor_id=request.user.id)
         create_audit_log(
             actor=request.user,
             business=business,
